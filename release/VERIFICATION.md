@@ -1,4 +1,4 @@
-# Candidate verification
+# Release verification
 
 Read the selected source and archive hashes from closure-checkpoint.json. Build identifiers are local to the installation. Rebuild the ZIP from the root using the frozen archive timestamp.
 
@@ -8,15 +8,15 @@ D:\Python312\python.exe -IB .github/scripts/rebuild-source.py . $record.archive 
 if ((Get-FileHash $record.archive).Hash -ne $record.archive_sha256) { throw 'Archive differs' }
 ```
 
-Use a fresh output path. Release only the verified source archive after separate approval. Never upload the working tree, raw receipts, historical data, caches or recordings. Review ancestry separately before any push. The Windows CI job requires a protected private runner and explicit dispatch. No hosted CI result is claimed.
+Use a fresh output path. Verify the source kit and client wheel against the published checksums. Never upload the working tree, raw receipts, historical data, caches or recordings. Review ancestry separately before any push. The Windows CI job requires a protected private runner and explicit dispatch. No hosted CI result is claimed.
 
 ## Verification scope
 
 The historical internal 0.3.0 version-alignment build passed a managed Windows launch, proxy checks, 15 route captures, 13 frontend unit tests, positive and negative answer controls, local MCP reads, stale-pin refusal and graceful shutdown. Earlier canonical restart and freshness tests are distinct evidence. Hosted CI, independent acceptance of this build, publication and remote deployment remain separate decisions.
 
-## RC verification
+## Stable version verification
 
-Product 1.0.0-rc.1 has its own verification scope. The Windows launch, previous screenshots and prior tests above remain historical. Verify the CLI with both normal and isolated Python. The local client test checks identity, stale rejection and scoped exports. Check adapters with node delivery/contracts.cjs. Distinguish simulated hosts from an installed product. See the [version policy](../delivery/VERSIONING.md).
+Product 1.0.0 has its own verification scope. The Windows launch, previous screenshots and prior tests above remain historical. Verify the CLI with both normal and isolated Python. The local client test checks identity, stale rejection and scoped exports. Check adapters with node delivery/contracts.cjs. Distinguish simulated hosts from an installed product. See the [version policy](../delivery/VERSIONING.md).
 
 ## Repeated download regression
 

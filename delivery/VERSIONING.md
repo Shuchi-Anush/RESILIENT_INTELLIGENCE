@@ -1,6 +1,6 @@
 # RI release policy
 
-Current internal release candidate **1.0.0-rc.1**. First stable target **1.0.0**. The earlier 0.3.0 was an internal development baseline. It was never an official GitHub Release. Do not tag or publish the historical line or this RC.
+First stable release **1.0.0**. Version 0.3.0 was internal. The published 1.0.0-rc.1 prerelease remains available for historical reference.
 
 ## Authoritative identity
 
@@ -8,16 +8,16 @@ Use [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html). The authoritative value
 
 | Value | Meaning |
 | --- | --- |
-| 1.0.0-rc.1 | Product and OpenAPI info version, CLI, capabilities product_version, frontend, web manifest name and local development extension version |
-| 1.0.0rc1 | [Python normalized distribution version](https://packaging.python.org/en/latest/specifications/version-specifiers/) in uv.lock and the wheel. The SDK reports SemVer. |
-| 1.0.0.1 | [Chromium numeric extension version](https://developer.chrome.com/docs/extensions/reference/manifest/version). version_name carries RI SemVer. The last field orders RC 1–65534 before stable 65535. The proposed stable encoding is 1.0.0.65535. |
+| 1.0.0 | Product and OpenAPI info version, CLI, capabilities product_version, frontend, web manifest name and local development extension version |
+| 1.0.0 | [Python normalized distribution version](https://packaging.python.org/en/latest/specifications/version-specifiers/) in uv.lock and the wheel. The SDK reports SemVer. |
+| 1.0.0.65535 | [Chromium numeric extension version](https://developer.chrome.com/docs/extensions/reference/manifest/version). version_name carries RI SemVer. The last field orders RC 1–65534 before stable 65535. The stable encoding is 1.0.0.65535. |
 | v1 | Local API protocol. The integer version field remains 1. It is independent of the product version. |
 
 VS Code is a local development adapter. A [Marketplace prerelease](https://code.visualstudio.com/api/working-with-extensions/publishing-extension) requires separate packaging and review. A commit identifies history, the manifest identifies source bytes, a BUILD_ID identifies a local production bundle and a qualification ID identifies an execution. None determines model, grammar, extractor, database or export compatibility.
 
-## Intended public compatibility starting at 1.0.0
+## Public compatibility starting at 1.0.0
 
-The release owner must enumerate supported surfaces before the stable tag. The baseline includes root launcher commands and exit semantics, documented CLI JSON, REST v1 project guide and context fields and errors, local MCP tool names and input contracts, and supported export descriptors. If accepted for publication, the Python contract is Snapshot.current and Snapshot.read. Internal modules, diagnostic strings, browser layout, previews and experimental adapters are not stable API. Check named fields and tolerate additive metadata.
+The release owner must enumerate supported surfaces before the stable tag. The baseline includes root launcher commands and exit semantics, documented CLI JSON, REST v1 project guide and context fields and errors, local MCP tool names and input contracts, and supported export descriptors. The Python contract is Snapshot.current and Snapshot.read. Internal modules, diagnostic strings, browser layout, previews and experimental adapters are not stable API. Check named fields and tolerate additive metadata.
 
 - Patch increments correct compatible behavior. Minor increments add compatible functions or announce deprecations. Major increments cover removals, changed required inputs, incompatible output meaning or changed identity, freshness and permission guarantees. Mark deprecated contracts in the changelog before removal.
 - Never interpret missing evidence as proof. Both hash and sequence identify snapshot context. Stale reads must not be represented as current. Preserve explicit evidence dependencies and distinguish system from valid time.

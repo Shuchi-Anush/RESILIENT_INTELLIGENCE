@@ -1,6 +1,6 @@
-# RI local interfaces · 1.0.0-rc.1
+# RI local interfaces · 1.0.0
 
-Use the root launcher and one explicitly selected project. Only use trusted local sources. These are internal candidate interfaces. No host is configured automatically.
+Use the root launcher and one explicitly selected project. Only use trusted local sources. See the release notes for the boundary between supported interfaces and experimental adapters. No host is configured automatically.
 
 ## Python client
 
@@ -10,7 +10,7 @@ From the root, use CPython 3.12.16 and uv 0.13.15. Create a fresh output folder 
 $out = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
 D:\Python312\python.exe -IB delivery/build_client.py $out.FullName
 uv venv --offline --python D:/Python312/python.exe "$out/client"
-uv pip install --offline --no-index --python "$out/client/Scripts/python.exe" "$out/ri_local_client-1.0.0rc1-py3-none-any.whl"
+uv pip install --offline --no-index --python "$out/client/Scripts/python.exe" "$out/ri_local_client-1.0.0-py3-none-any.whl"
 ~~~
 
 Use that environment with the running service. Supply an ID from the projects command.

@@ -4,7 +4,7 @@
 
 When a dependency disappears, which conclusions should you revisit? RI indexes a local repository, records the evidence behind its claims and shows how those claims change when you edit the source. Follow a call to its original line, remove one supporting path, then see why a claim survived or was withdrawn.
 
-**1.0.0-rc.1 · internal candidate for v1.0.0** · Windows x64 · local, single-user · no cloud account required
+**[1.0.0 · stable](https://github.com/Shuchi-Anush/RESILIENT_INTELLIGENCE/releases/tag/v1.0.0)** · Windows x64 · local, single-user · no cloud account required
 
 [Quick start](#quick-start) · [Tour](#tour) · [Interfaces](#interfaces) · [Research](#research) · [Release and contributions](#release-and-contributions)
 
@@ -48,7 +48,7 @@ Keep ports 3000 and 8153 on loopback. RI assumes a trusted user and has no multi
 
 ## Tour
 
-These screenshots document the internal 0.3.0 Pulse demonstration. Diagnostics shows that historical version. They are not a new RC acceptance run. The example bundled with the CLI is a separate corpus.
+These screenshots document the internal 0.3.0 Pulse demonstration. Diagnostics shows that historical version. They are not a stable release acceptance run. The example bundled with the CLI is a separate corpus.
 
 | Explore a call graph | Inspect a grounded answer |
 | --- | --- |
@@ -111,7 +111,7 @@ Configure a local MCP client using the selected project's Integrations screen. C
 
 The [client and host guide](delivery/README.md) covers offline wheel builds, a Python snapshot example, the opt-in advisory hook, the Chromium popup and the VS Code command. Extension tests simulate host calls. They do not certify installation. A standalone browser window still needs RI. Offline exports do not include an editable ledger.
 
-See [version policy](delivery/VERSIONING.md) for stability, upgrade and rollback. The first official release targets **v1.0.0** after independent qualification and human approval. No prerelease publication is planned.
+See the [version policy](delivery/VERSIONING.md) for compatibility, upgrade and rollback, and the [release notes](release/RELEASE-NOTES.md) for supported scope.
 
 ## Research
 
@@ -121,7 +121,7 @@ In a recorded 15-rule review fixture, the unrelated change selected 0 of 15 exis
 
 ## Release and contributions
 
-The product version comes from [Python project metadata](backend/pyproject.toml). Protocol v1, schema identity, dependency versions and production build IDs have independent meanings. No official release is claimed yet.
+The product version comes from [Python project metadata](backend/pyproject.toml). Protocol v1, schema identity, dependency versions and production build IDs have independent meanings. Version 1.0.0 is the first stable release.
 
 **Changes since the internal 0.3.0 baseline** include an installable local Python reader, opt-in status integrations and automated version checks. The earlier baseline already supported freshness enforcement and durable comparisons. See release notes (release/RELEASE-NOTES.md), changelog (release/CHANGELOG.md), verification (release/VERIFICATION.md) and security guidance (release/SECURITY.md) in the repository.
 
