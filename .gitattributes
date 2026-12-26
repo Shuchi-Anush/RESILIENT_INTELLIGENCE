@@ -47,3 +47,20 @@ graphify/** -whitespace
 *.zip  binary
 *.db   binary
 *.sqlite3 binary
+
+# Product source is compared to the byte-exact release manifest.
+.dockerignore -text -filter -ident !eol !working-tree-encoding
+LICENSE -text -filter -ident !eol !working-tree-encoding
+README.md -text -filter -ident !eol !working-tree-encoding
+THIRD_PARTY_NOTICES.md -text -filter -ident !eol !working-tree-encoding
+backend/** -text -filter -ident !eol !working-tree-encoding
+compose.yaml -text -filter -ident !eol !working-tree-encoding
+containers/** -text -filter -ident !eol !working-tree-encoding
+experiments/** -text -filter -ident !eol !working-tree-encoding
+frontend/** -text -filter -ident !eol !working-tree-encoding
+ri.ps1 -text -filter -ident !eol !working-tree-encoding
+scripts/** -text -filter -ident !eol !working-tree-encoding
+skills/** -text -filter -ident !eol !working-tree-encoding
+source-manifest.json -text -filter -ident !eol !working-tree-encoding
+delivery/** -text -filter -ident !eol !working-tree-encoding
+showcase/** -text -filter -ident !eol !working-tree-encoding

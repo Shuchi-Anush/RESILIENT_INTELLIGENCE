@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the exact RI release and use the review-approved author metadata when available."
+type: software
+title: Resilient Intelligence
+authors:
+  - name: Resilient Intelligence project team
+version: 1.0.0-rc.1
+repository-code: https://github.com/Shuchi-Anush/RESILIENT_INTELLIGENCE
+abstract: "A local repository intelligence system with explicit evidence dependencies, temporal beliefs and targeted revalidation."
+keywords:
+  - codebase intelligence
+  - provenance
+  - knowledge maintenance

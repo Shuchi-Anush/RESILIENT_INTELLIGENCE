@@ -1,42 +1,9 @@
-# Third-Party Notices
+# Source boundaries
 
-## Graphify (preserved snapshot)
+Repository license text is preserved in LICENSE. This candidate is for private review.
 
-The `graphify/` directory in this repository contains a preserved snapshot
-of the third-party **Graphify** project. This snapshot was originally
-obtained as a ZIP/archive (see `archives/`) and extracted into this
-repository.
+Graphify 0.9.133 by Safi Shamsi and the Graphify contributors provides structural extraction, graph analysis and native exports. The runtime source, packaging metadata, README, LICENSE, LICENSE-MIT and NOTICE are under backend/vendor/graphify. The complete donor belongs to the separate upstream archive. RI's adapters, presentation safeguards, evidence model and revalidation logic live outside the vendor.
 
-It is retained here for research purposes, including:
+The pinned vis-network 9.1.6 distribution includes the original attribution header, LICENSE-APACHE-2.0, LICENSE-MIT, package metadata and PROVENANCE.json in backend/ri/assets/vis-network/9.1.6. Retain those notices with offline presentations. Other dependencies are resolved by the Python and frontend locks. Check transitive distribution obligations before any external publication.
 
-- reverse engineering and study of its architecture,
-- comparison against RESILIENT INTELLIGENCE (RI) concepts,
-- baseline evaluation, and
-- software-codebase validation work for RI research.
-
-### License and Attribution
-
-The `graphify/` subtree retains its own license and notice files,
-specifically:
-
-- `graphify/LICENSE`
-- `graphify/LICENSE-MIT`
-- `graphify/NOTICE`
-
-Those upstream files govern the terms applicable to the preserved Graphify
-material. This document does not restate, replace, or reinterpret those
-terms. Refer to the files listed above for the authoritative license and
-attribution information for Graphify.
-
-### Distinguishing RI-Original Work
-
-Work that is original to the RESILIENT INTELLIGENCE project is located
-outside the `graphify/` directory (for example, in `docs/` and any
-RI-specific source that is added going forward). Material inside
-`graphify/` should be understood as preserved third-party Graphify content
-and not as RI-original work, unless explicitly noted otherwise in future
-updates to this file.
-
-No claims are made in this document about copyright holders, dates, or
-license terms beyond what is stated in the upstream `graphify/LICENSE`,
-`graphify/LICENSE-MIT`, and `graphify/NOTICE` files themselves.
+The bundled review input contains ten historical files from this repository. scripts/review-source.json records the revision, paths, sizes and SHA-256 values. The sample is data for indexing and should never be run as the product.

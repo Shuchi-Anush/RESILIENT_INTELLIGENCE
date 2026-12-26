@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --color-bg: #f4f5f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f0f2f5;
+  --color-surface-hover: #eaeef3;
+  --color-border: rgba(15, 23, 42, 0.09);
+  --color-border-strong: rgba(15, 23, 42, 0.16);
+  --color-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --color-shadow-md: 0 4px 14px -4px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #526071;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-soft: #eef3ff;
+  --color-accent-text: #1e40af;
+  --color-focus: #2563eb;
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI Variable Display', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI Variable Text', system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-bg: #0b101b;
+  --color-surface: #121a2b;
+  --color-surface-subtle: #182235;
+  --color-surface-hover: #1f2b42;
+  --color-border: rgba(226, 232, 240, 0.09);
+  --color-border-strong: rgba(226, 232, 240, 0.18);
+  --color-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --color-shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #98abc4;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-soft: rgba(59, 130, 246, 0.14);
+  --color-accent-text: #93c5fd;
+  --color-focus: #93c5fd;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+.ri-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+/* Signature tonal surface elevation — replaces nested wireframe borders. */
+.ri-surface {
+  background-color: var(--color-surface);
+  border-radius: 0.875rem;
+  box-shadow: var(--color-shadow-sm), inset 0 0 0 1px var(--color-border);
+}
+
+.ri-surface-elevated {
+  background-color: var(--color-surface);
+  border-radius: 0.875rem;
+  box-shadow: var(--color-shadow-md), inset 0 0 0 1px var(--color-border);
+}
+
+.ri-surface-subtle {
+  background-color: var(--color-surface-subtle);
+  border-radius: 0.625rem;
+}
+
+.ri-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+.ri-btn-primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+.ri-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ri-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.42rem 0.8rem;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+.ri-btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+.ri-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ri-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.38rem 0.65rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.ri-btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+/* Consistent accessible focus indicator across all interactive controls. */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Tabular numerals strictly for aligned metrics, counts, timings, and dates. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skip link for keyboard navigation. */
+.ri-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+.ri-skip-link:focus {
+  left: 0;
+}
+
+/* Ensure subtle slate text remains WCAG AA (>= 4.5:1) on light/dark surfaces. */
+.text-slate-400 {
+  color: var(--color-text-muted);
+}
+.text-slate-500 {
+  color: var(--color-text-secondary);
+}
+
+/* Respect reduced motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

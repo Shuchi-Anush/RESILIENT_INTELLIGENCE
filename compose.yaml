@@ -1,0 +1,57 @@
+name: ri-recovery-133
+services:
+  api:
+    image: ri-recovery-api:0.9.133
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: containers/api.Dockerfile
+      target: product
+    init: true
+    mem_limit: 2304m
+    cpus: 2
+    stop_grace_period: 60s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    ports:
+      - "127.0.0.1:8154:8153"
+      - "127.0.0.1:3001:3000"
+    volumes:
+      - state-133:/ri/backend/runtime
+      - type: bind
+        source: ${RI_CONTAINER_SOURCE:-./backend/fixtures/comparison/corpus/ri}
+        target: /source
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert 'projects' in json.load(u.urlopen('http://127.0.0.1:8153/api/projects', timeout=4))"]
+      interval: 12s
+      timeout: 6s
+      retries: 5
+      start_period: 25s
+  web:
+    image: ri-recovery-web:0.9.133
+    pull_policy: never
+    build:
+      context: .
+      dockerfile: containers/web.Dockerfile
+    # Preserve the existing loopback-only Host checks and same-origin proxy.
+    network_mode: service:api
+    depends_on:
+      api:
+        condition: service_healthy
+    init: true
+    mem_limit: 1024m
+    cpus: 2
+    stop_grace_period: 30s
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/projects').then(r=>r.json()).then(d=>process.exit(Array.isArray(d.projects)?0:1)).catch(()=>process.exit(1))"]
+      interval: 12s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+volumes:
+  state-133:

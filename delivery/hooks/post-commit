@@ -1,0 +1,7 @@
+#!/bin/sh
+# Advisory post-event check. Does not block the commit or start a refresh.
+if [ -n "$RI_ROOT" ] && [ -n "$RI_PROJECT_ID" ]; then
+  "$RI_ROOT/backend/.venv/Scripts/python.exe" -IB "$RI_ROOT/delivery/hooks/check.py" >&2 ||
+    echo "RI: review Changes before relying on this snapshot." >&2
+fi
+exit 0

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESILIENT INTELLIGENCE — Situation Awareness Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-branding">
+        <div class="logo-mark">RI</div>
+        <div class="branding-text">
+          <h1>RESILIENT INTELLIGENCE</h1>
+          <p class="subtitle">Temporal Evidence Graph for Human-Centered Situation Awareness</p>
+        </div>
+      </div>
+      <div class="header-metrics">
+        <div class="metric-pill status-pill" id="system-status-pill">
+          <span class="status-dot online"></span>
+          <span id="system-status-text">INITIALIZING</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">System Time:</span>
+          <span class="value mono" id="last-system-time">—</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Active Beliefs:</span>
+          <span class="value" id="header-belief-count">0</span>
+        </div>
+        <div class="metric-pill">
+          <span class="label">Avoided Ratio:</span>
+          <span class="value accent" id="header-avoided-ratio">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Iron Man Human Augmentation Banner -->
+    <div class="augmentation-banner">
+      <div class="banner-icon">🛡️</div>
+      <div class="banner-content">
+        <strong>Human-in-the-Loop Augmentation:</strong>
+        This system maintains traceable situational understanding across evolving codebases. It surfaces evidence drift, marks invalidations, and quantifies confidence for human review; it does not take autonomous consequential actions.
+      </div>
+      <button class="btn-refresh" id="btn-refresh-data" title="Refresh State">↻ Refresh</button>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-tab="tab-beliefs">📋 Situation & Beliefs</button>
+      <button class="nav-tab" data-tab="tab-traceability">🔍 Derivation & Traceability</button>
+      <button class="nav-tab" data-tab="tab-graph">🕸️ Dependency Graph</button>
+      <button class="nav-tab" data-tab="tab-timemachine">⏳ Bitemporal Time Machine</button>
+      <button class="nav-tab" data-tab="tab-revalidate">⚡ Revalidation Studio</button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+      <!-- TAB 1: Situation & Beliefs -->
+      <section class="tab-pane active" id="tab-beliefs">
+        <div class="panel-header">
+          <div class="filter-controls">
+            <span class="control-label">Filter:</span>
+            <button class="filter-btn active" data-filter="ALL">All (<span id="count-all">0</span>)</button>
+            <button class="filter-btn" data-filter="CURRENT">Current (<span id="count-current">0</span>)</button>
+            <button class="filter-btn" data-filter="INVALIDATED">Invalidated (<span id="count-invalidated">0</span>)</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="belief-search-input" placeholder="Search beliefs by ID or description...">
+          </div>
+        </div>
+
+        <div class="beliefs-grid" id="beliefs-container">
+          <!-- Dynamic cards injected via JS -->
+          <div class="loading-placeholder">Loading beliefs from ledger...</div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Derivation & Traceability Inspector -->
+      <section class="tab-pane" id="tab-traceability">
+        <div class="inspector-layout">
+          <div class="inspector-sidebar">
+            <h3>Select a Belief to Inspect</h3>
+            <div class="inspector-belief-list" id="inspector-list">
+              <!-- Belief selection list -->
+            </div>
+          </div>
+          <div class="inspector-main" id="inspector-details">
+            <div class="empty-state">
+              <div class="empty-icon">👈</div>
+              <p>Select any belief from the sidebar to inspect its supporting evidence, upstream parents, and bitemporal history.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Dependency Graph -->
+      <section class="tab-pane" id="tab-graph">
+        <div class="graph-toolbar">
+          <div class="toolbar-info">
+            <span class="legend-item"><span class="legend-color belief-current"></span> Current Belief</span>
+            <span class="legend-item"><span class="legend-color belief-invalidated"></span> Invalidated Belief</span>
+            <span class="legend-item"><span class="legend-color evidence-node"></span> AST Evidence</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-secondary" id="btn-reset-zoom">Reset View</button>
+          </div>
+        </div>
+        <div class="graph-viewport" id="graph-viewport">
+          <svg id="dependency-svg" width="100%" height="100%"></svg>
+        </div>
+      </section>
+
+      <!-- TAB 4: Bitemporal Time Machine -->
+      <section class="tab-pane" id="tab-timemachine">
+        <div class="timemachine-controls">
+          <div class="control-card">
+            <h3>System-Time Rewind (Knowledge Time)</h3>
+            <p>Reconstruct what the system <em>believed</em> at past recording timestamp <code>T_system</code>.</p>
+            <div class="input-row">
+              <input type="datetime-local" id="system-time-input">
+              <button class="btn btn-primary" id="btn-query-system-time">Rewind System Time</button>
+            </div>
+          </div>
+          <div class="control-card">
+            <h3>Domain-Time Validity (Real-World Time)</h3>
+            <p>Query what facts held true in the world at <code>T_valid</code>, optionally as known at <code>T_system</code>.</p>
+            <div class="input-row">
+              <input type="datetime-local" id="valid-time-input">
+              <button class="btn btn-primary" id="btn-query-valid-time">Query Real-World Validity</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timemachine-results" id="timemachine-results">
+          <div class="empty-state">
+            <p>Select a timestamp above to execute a point-in-time historical query.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Revalidation Studio -->
+      <section class="tab-pane" id="tab-revalidate">
+        <div class="studio-layout">
+          <div class="studio-controls">
+            <h3>Interactive Workflow Studio</h3>
+            <p>Execute live codebase revalidations or test deterministic evidence-change scenarios to inspect targeted dependency tracking.</p>
+
+            <div class="studio-card">
+              <h4>1. Baseline Initialization</h4>
+              <p>Bootstrap the ledger from the standard corpus or configured directory.</p>
+              <button class="btn btn-secondary btn-block" id="btn-action-bootstrap">Bootstrap Baseline AST</button>
+            </div>
+
+            <div class="studio-card highlight">
+              <h4>2. Execute Live Controlled Scenario</h4>
+              <p>Simulate renaming method <code>.reserve()</code> to <code>.reserve_item()</code> in <code>sample.py</code>.</p>
+              <button class="btn btn-primary btn-block" id="btn-scenario-rename">Run "Rename Reserve" Mutation & Reconcile</button>
+            </div>
+
+            <div class="studio-card">
+              <h4>3. Custom File Revalidation</h4>
+              <p>Trigger live Tree-sitter AST re-extraction for a specific source file.</p>
+              <div class="input-group">
+                <input type="text" id="custom-file-input" placeholder="e.g. sample.py">
+                <button class="btn btn-secondary" id="btn-reconcile-file">Reconcile File</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-results" id="studio-results">
+            <div class="empty-state">
+              <div class="empty-icon">⚡</div>
+              <p>Run a scenario or reconciliation to inspect affected vs avoided beliefs, workload metrics, and human-facing explanations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>RESILIENT INTELLIGENCE v0.3.0</span> •
+        <span>Database: <code id="footer-db-path">—</code></span>
+      </div>
+      <div class="footer-right">
+        <span>Deterministic Evidence Reconciliation</span> •
+        <span>Bitemporal SQLite Ledger</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

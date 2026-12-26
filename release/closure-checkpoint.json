@@ -1,0 +1,10 @@
+{
+  "archive": "RI-1.0.0-rc.1-source.zip",
+  "archive_sha256": "dde4a78049d3b9d2b60fde89db21dbef56805dd8a3239f01b8dd970c63bde4c1",
+  "base_manifest_sha256": "155f69fac20aa9b1fb1402a17adc9f09563e39d52ccbc1571488ee113f32e145",
+  "files": 521,
+  "graphify": "0.9.133",
+  "manifest_sha256": "2394c9aa8c636d890e0bbc1b304325990bf8b39236903d2934b5bcdbd7fc2d62",
+  "phase": "INTERNAL_RC_ONLY",
+  "version": "1.0.0-rc.1"
+}

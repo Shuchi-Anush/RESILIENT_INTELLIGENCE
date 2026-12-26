@@ -1,0 +1,45 @@
+name: RI candidate validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify tracked source and candidate identity
+        run: |
+          python3 -IB .github/scripts/verify-ri-release.py
+          python3 -IB -c 'from pathlib import Path; import hashlib,json; p=Path("release/closure-checkpoint.json"); d=json.loads(p.read_bytes()); m=Path("source-manifest.json").read_bytes(); assert hashlib.sha256(m).hexdigest()==d["manifest_sha256"]; print(d["manifest_sha256"])'
+          python3 -IB .github/scripts/rebuild-source.py . "$RUNNER_TEMP/ri-source.zip" --date 2026-12-26 --manifest-sha256 "$(python3 -c 'import json; print(json.load(open("release/closure-checkpoint.json"))["manifest_sha256"])')"
+          python3 -IB - "$RUNNER_TEMP/ri-source.zip" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          record = json.loads(Path("release/closure-checkpoint.json").read_bytes())
+          actual = hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != record["archive_sha256"]:
+              raise SystemExit("Rebuilt archive differs from the approved source kit")
+          print(actual)
+          PY
+          git rev-parse HEAD
+  private-windows-staging:
+    needs: source
+    if: github.event_name == 'workflow_dispatch' && github.event.repository.private == true && github.ref == 'refs/heads/main'
+    environment: ri-private-staging
+    runs-on: [self-hosted, Windows, X64, ri-private-qualified]
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $record = Get-Content release/closure-checkpoint.json -Raw | ConvertFrom-Json
+          pwsh -NoProfile -File .github/scripts/qualify-windows.ps1 -ProductRoot . -ExpectedManifest $record.manifest_sha256
+          exit $LASTEXITCODE

@@ -1,0 +1,89 @@
+{
+  "bytes": 126973,
+  "corpus": "corpus",
+  "expected_relationships": [
+    "ri.live_pipeline imports ri.adapter, ri.belief_dag and ri.revalidate",
+    "LiveGraphifyPipeline.bootstrap calls run_graphify_extract",
+    "LiveGraphifyPipeline.reconcile_live calls run_graphify_update",
+    "run_live_demo calls LiveReconciliationReport.to_json",
+    "RI API and live pipeline call RevalidationEngine.revalidate"
+  ],
+  "file_count": 10,
+  "git_head": "9df42fdc2d4f634bb8149e7b5ea7492523ab463c",
+  "kind": "real-codebase",
+  "members": [
+    {
+      "bytes": 747,
+      "language": "Python",
+      "path": "ri/__init__.py",
+      "sha256": "2be4dee4fe4a8d41bd633053065eaffb2e1ecda2276e6362d557ae933b383f7f",
+      "source_path": "ri/__init__.py"
+    },
+    {
+      "bytes": 6887,
+      "language": "Python",
+      "path": "ri/adapter.py",
+      "sha256": "985ce60c4c10d2525c90d9d968b371d695662cf1caef1e8f3166cbf105373cb9",
+      "source_path": "ri/adapter.py"
+    },
+    {
+      "bytes": 21055,
+      "language": "Python",
+      "path": "ri/app.py",
+      "sha256": "3ef5420bea2e9826ae0e5f60f99412c63f91deb69c40d9da4035f3c3936be7ea",
+      "source_path": "ri/app.py"
+    },
+    {
+      "bytes": 21078,
+      "language": "Python",
+      "path": "ri/belief_dag.py",
+      "sha256": "44ac0308ec8701fa3bc15928cafc3ad2a14b1eaf07d6dfbe8d45960ad844b2a9",
+      "source_path": "ri/belief_dag.py"
+    },
+    {
+      "bytes": 2994,
+      "language": "Python",
+      "path": "ri/config.py",
+      "sha256": "8288e432b4cb89f10799946235dd451e70b2bc9d5561156a01ed319aecabb02a",
+      "source_path": "ri/config.py"
+    },
+    {
+      "bytes": 9383,
+      "language": "Python",
+      "path": "ri/demo.py",
+      "sha256": "6f20dff2d14a272bcbbb106e8f8f8e762e0342b5c4dba8cf2251fbde307e65d0",
+      "source_path": "ri/demo.py"
+    },
+    {
+      "bytes": 4841,
+      "language": "Python",
+      "path": "ri/live_demo.py",
+      "sha256": "a50285ce5bfb3f03e39d6886cd89f51078e7e814ba55d3d61d669323206a0f92",
+      "source_path": "ri/live_demo.py"
+    },
+    {
+      "bytes": 11459,
+      "language": "Python",
+      "path": "ri/live_pipeline.py",
+      "sha256": "4d57a1d1a1ded5e6efef20a3189ecff47c15687b3045110ebabc3cd1e82edebc",
+      "source_path": "ri/live_pipeline.py"
+    },
+    {
+      "bytes": 26172,
+      "language": "Python",
+      "path": "ri/revalidate.py",
+      "sha256": "008396e710ed1446d8f5b30e2e10a92e61877dc9baa92379552b07b6eedacbd6",
+      "source_path": "ri/revalidate.py"
+    },
+    {
+      "bytes": 22357,
+      "language": "JavaScript",
+      "path": "ri/static/app.js",
+      "sha256": "dd1cb174f4b9cafe5f3c269582a57b902b68fee779f26b20c39f44e61132b088",
+      "source_path": "ri/static/app.js"
+    }
+  ],
+  "rationale": "All nine RI Python modules plus its production browser JavaScript. Covers live extraction, adapter, revalidation, persistence, API, browser and demos without generated outputs or tests. HTML/CSS, docs, Graphify implementation, databases and recovery files are outside this bounded AST corpus.",
+  "schema_version": 1,
+  "source": "current preserved RI worktree"
+}

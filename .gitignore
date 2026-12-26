@@ -84,3 +84,53 @@ model_cache/
 *.zip
 !archives/*.zip
 .aider*
+
+# Canonical source is rooted here. Keep historical evidence and state private.
+/workspace/
+/graphify/
+/.agents/tasks/
+/docs/RI_FINAL_REVIEW_DEFENSE_AND_CLOSURE_2026-12-26.md
+/backend/runtime/
+/backend/.venv*/
+/backend/data/
+/backend/reports/
+/frontend/.next/
+node_modules/
+*.tsbuildinfo
+/repositories/
+/receipts/
+/experiments/runs/
+# Local archives, generated fixture output, runtime and private review material
+/archives/upstream/
+/archives/*.zip
+/graphify/tests/fixtures/obj/
+/graphify/tests/fixtures/xaml_viewmodel/obj/
+/.agents/skills/*
+!/.agents/skills/ri-harness-engineering/
+!/.agents/skills/prepare-review-evidence/
+!/.agents/skills/verify-release-handoff/
+*.sqlite
+*.sqlite3
+*.db
+*.gguf
+*.pem
+*.pfx
+*.key
+*.webm
+*.mp4
+*.docx
+/data/
+/.agents/tasks/ri-008a-frontend/context.json
+/.agents/tasks/ri-008a-frontend/features/FEAT-002.json
+/.agents/tasks/ri-008a-frontend/features/FEAT-003.json
+/.agents/tasks/ri-008a-frontend/task.json
+/RI_COMPLETE_CODEBASE_REVERSE_ENGINEERING_AND_DEFENSE.md
+/docs/Canonical Cutover Remains On Hold.txt
+/docs/Context Recovery.txt
+/docs/Graphify-v0.9.129-native-source-index.md
+/docs/RESILIENT_INTELLIGENCE_FINAL_REVIEW_RECOVERY_AND_ACTION_PLAN.docx
+/docs/RI_SKILLS_KNOWLEDGE_EXTRACTION_AND_HARNESS_AUDIT.md
+/docs/Release Hold and Corrections.txt
+/docs/Universal_task_prompt.txt
+/docs/research/RI_Harness_Engineering_Audit_2026-12-24.md
+/docs/ri_visual_checkpoint.md

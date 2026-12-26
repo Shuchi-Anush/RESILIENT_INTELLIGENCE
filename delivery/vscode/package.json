@@ -1,0 +1,10 @@
+{
+  "name": "ri-local-snapshot",
+  "displayName": "RESILIENT INTELLIGENCE",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "engines": {"vscode": "^1.90.0"},
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "contributes": {"commands": [{"command": "ri.localSnapshot", "title": "RI: Inspect Local Snapshot"}]}
+}

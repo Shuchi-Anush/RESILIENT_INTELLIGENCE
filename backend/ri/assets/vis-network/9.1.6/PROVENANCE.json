@@ -1,0 +1,27 @@
+{
+  "package": "vis-network",
+  "version": "9.1.6",
+  "license": "(Apache-2.0 OR MIT)",
+  "upstream_npm_tarball": "https://registry.npmjs.org/vis-network/-/vis-network-9.1.6.tgz",
+  "tarball_bytes": 9903165,
+  "tarball_sha256": "e1f3b42f6c9c8ce2596a8e343db3f47012fe2b2c6983fa60b41a976a287da0b2",
+  "tarball_sha512_sri": "sha512-Eiwx1JleAsUqfy4pzcsFngCVlCEdjAtRPB/OwCV7PHBm+o2jtE4IZPcPITAEGUlxvL4Fdw7/lZsfD32dL+IL6g==",
+  "bundle_file": "vis-network.min.js",
+  "source_member": "package/standalone/umd/vis-network.min.js",
+  "bundle_bytes": 702611,
+  "bundle_sha256": "576bb887733eb01bb52ee75b90ef46d818454de5fddb5b616fb8a298d307ca12",
+  "bundle_sha384_sri": "sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1",
+  "graphify_pin_reference": {
+    "version": "0.9.129",
+    "exporter": "graphify/exporters/html.py:856-858",
+    "cdn_url": "https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js",
+    "guard_test": "tests/test_export.py:422-426,1454-1464",
+    "xss_boundary": "Popup.setText writes non-Element tooltip titles via frame.innerText = g; zero innerHTML assignments in bundle."
+  },
+  "inline_adaptation": "Stored file is byte-identical to upstream tarball member. When inlining inside <script>, only the trailing '//# sourceMappingURL=vis-network.min.js.map' comment is stripped to prevent offline DevTools 404 requests.",
+  "license_files": [
+    "LICENSE-APACHE-2.0",
+    "LICENSE-MIT",
+    "package.json"
+  ]
+}

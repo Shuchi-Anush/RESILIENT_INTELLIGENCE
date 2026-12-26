@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-24T15:35:08.3276955Z",
+  "scope": "Static configuration. No daemon, image or Linux execution.",
+  "version": "Docker Compose version v5.8.1",
+  "commands": [
+    "docker compose config --quiet",
+    "docker compose -f containers/services.yaml config --quiet",
+    "docker compose config --format json",
+    "docker compose -f containers/services.yaml config --format json"
+  ],
+  "exit": 0,
+  "syntax": [
+    "test-stack.ps1",
+    "test-services.ps1",
+    "check_services.py"
+  ],
+  "ports": [
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 8153,
+      "published": "8154",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3000,
+      "published": "3001",
+      "protocol": "tcp"
+    }
+  ],
+  "source_read_only": true,
+  "network": {
+    "pg": "none",
+    "cache": "service:pg",
+    "web": "service:api",
+    "probe": "service:pg"
+  },
+  "hashes": {
+    "compose.yaml": "9D3BCF301247BC11F367D3318B094491C181AD8DEDE9C9D91ECA6D62C608E483",
+    "web.Dockerfile": "86BF70A3C6A55A8EEC13D601599D582123107B085F5E02DB09CBE4A87FB52FA3",
+    ".dockerignore": "35ABA48476489726E2276AC14293D7BA60CAE33F9FFA0857C4CBB5634CF3626B",
+    "api.Dockerfile": "42315A5DDEDEB9C882CD8E9509B771BEC102C191FE86EF6AA99233F74638A1B0",
+    "check_services.py": "FCC152F32AF202824126C9C03A3F0C811C0140FF50E42AC1172B7A075651697E",
+    "test-stack.ps1": "09EE1D1BDD0EB9D3490A3A8AD5CED142DCDC5EB79361CB9ED181CBCFE6E44985",
+    "services.yaml": "64CFD8710B32D0A8099D5146059088C50DA60F3BF4085CF30336FF6FF67CAE0F",
+    "test-services.ps1": "2C1695FC7123D0673A84738F038854D94B18BF3AAC1F1870A125189839259CC3"
+  }
+}

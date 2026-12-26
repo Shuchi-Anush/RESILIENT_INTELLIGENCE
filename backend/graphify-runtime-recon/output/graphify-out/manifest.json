@@ -1,0 +1,14 @@
+{
+  "sample.py": {
+    "mtime": 1790956812.757716,
+    "seen": 1790956990.9778888,
+    "ast_hash": "a8d399814a5f7a10115f9a5a6571fd5c",
+    "semantic_hash": "a8d399814a5f7a10115f9a5a6571fd5c"
+  },
+  "sample2.py": {
+    "mtime": 1790956812.7587144,
+    "seen": 1790956990.9778888,
+    "ast_hash": "d8d1d31591e5dfc327b5c0b6f3703c49",
+    "semantic_hash": "d8d1d31591e5dfc327b5c0b6f3703c49"
+  }
+}

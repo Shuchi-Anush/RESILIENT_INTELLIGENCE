@@ -1,0 +1,45 @@
+{
+  "revision": "db44b43ece7cc1aa23ab096212e7f62d72925c32",
+  "sources": {
+    "ri/__init__.py": {
+      "bytes": 746,
+      "sha256": "11794c0b58401dfb5863a5b830d0b0b1c840460209917280d0d0915d60bb2861"
+    },
+    "ri/adapter.py": {
+      "bytes": 6886,
+      "sha256": "80b54779096f279ac92bead25dd02c0eafe94b0034eadec029bf8d7d0f14b2c0"
+    },
+    "ri/belief_dag.py": {
+      "bytes": 21031,
+      "sha256": "05353b56761b270c1886695d324b3b0c774ad5a7372f376a587d6db51d5c499b"
+    },
+    "ri/demo.py": {
+      "bytes": 9383,
+      "sha256": "6f20dff2d14a272bcbbb106e8f8f8e762e0342b5c4dba8cf2251fbde307e65d0"
+    },
+    "ri/live_demo.py": {
+      "bytes": 4841,
+      "sha256": "a50285ce5bfb3f03e39d6886cd89f51078e7e814ba55d3d61d669323206a0f92"
+    },
+    "ri/live_pipeline.py": {
+      "bytes": 11033,
+      "sha256": "afa66d5d15fc306b2438686bf25553f59ef22774ea800d786eb389841996356e"
+    },
+    "ri/revalidate.py": {
+      "bytes": 26172,
+      "sha256": "008396e710ed1446d8f5b30e2e10a92e61877dc9baa92379552b07b6eedacbd6"
+    },
+    "tests/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/test_graphify_ri_integration.py": {
+      "bytes": 51377,
+      "sha256": "9ca999ce5fea56d9acafe64b370b27f256e7680081aa6e6360865c6c1c0e4bc2"
+    },
+    "tests/test_live_graphify_integration.py": {
+      "bytes": 12060,
+      "sha256": "4bfed88606b26ca0f5f97642967fd481c041d28d49fbed7122b198e4892d9f71"
+    }
+  }
+}
